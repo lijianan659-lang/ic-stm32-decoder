@@ -574,9 +574,152 @@ export const VERIFIED_CROSS_REFERENCES = [
     "pkg": "QFN-16 (RSA, 4x4 mm)",
     "note": "Per TI SLLS174I POA (26-Mar-2026), commercial 0..70 C SN75LBC180RSAT (mark LB180) is Obsolete; industrial -40..+85 C SN65LBC180RSAR (3000/reel, mark BL180, MSL 2) is the pin-compatible wide-temperature full-duplex RS-485 upgrade.",
     "doc": ""
+  },
+  {
+    "src": "UCC2813D-0",
+    "srcMfr": "Texas Instruments",
+    "srcUrl": "https://www.partvane.com/parts/texas-instruments/ucc2813d-0/",
+    "alt": "UC2843N",
+    "altMfr": "Texas Instruments",
+    "altUrl": "https://www.partvane.com/parts/texas-instruments/uc2843n/",
+    "verdict": "NOT Drop-In",
+    "pkg": "SOIC-8 / PDIP-8",
+    "note": "Same 8-pin pinout, yet TI SLUS161G Section 7.1 warns NOT plug-in compatible: UCC2813 limits VCC to 12 V abs max (13.5 V internal Zener) vs 30 V on UC2843, uses 7.2/6.9 V UVLO vs 8.4/7.6 V, and integrates 4 ms soft-start + 100 ns CS blanking.",
+    "doc": "https://www.partvane.com/blog/ucc2813-vs-uc2843-and-lm5030-lm5025-pwm-replacement/"
+  },
+  {
+    "src": "XTR116U",
+    "srcMfr": "Texas Instruments",
+    "srcUrl": "https://www.partvane.com/parts/texas-instruments/xtr115u/",
+    "alt": "XTR115U",
+    "altMfr": "Texas Instruments",
+    "altUrl": "https://www.partvane.com/parts/texas-instruments/xtr115u/",
+    "verdict": "NOT Drop-In",
+    "pkg": "SOIC-8 (D)",
+    "note": "Identical SOIC-8 2-wire 4-20 mA pinout and shared line-1 marking 'XTR', but Pin 1 VREF outputs 4.096 V on XTR116 vs 2.5 V on XTR115 — swapping breaks sensor bridge/ADC scaling. Active 2500/reel is XTR116U/2K5 (MSL 3).",
+    "doc": ""
+  },
+  {
+    "src": "TLC1543IFN",
+    "srcMfr": "Texas Instruments",
+    "srcUrl": "https://www.partvane.com/parts/texas-instruments/tlc1543ifn/",
+    "alt": "TLC2543IFN",
+    "altMfr": "Texas Instruments",
+    "altUrl": "https://www.partvane.com/parts/texas-instruments/tlc2543ifn/",
+    "verdict": "Conditional Cross",
+    "pkg": "PLCC-20 (FN, both Obsolete)",
+    "note": "Identical PLCC-20 pinout and 11-channel SPI mux, but TLC1543 outputs 10-bit words (10-clock or 16-clock SPI modes) whereas TLC2543 outputs 12-bit words — requires matching MCU SPI framing. Both PLCC-20 FN codes are Obsolete.",
+    "doc": "https://www.partvane.com/obsolete/plcc-pdip-discontinued-industrial-ics/"
+  },
+  {
+    "src": "ISO7241CDW",
+    "srcMfr": "Texas Instruments",
+    "srcUrl": "https://www.partvane.com/parts/texas-instruments/iso7241cdw/",
+    "alt": "ISO7240CDW",
+    "altMfr": "Texas Instruments",
+    "altUrl": "https://www.partvane.com/parts/texas-instruments/iso7240cdw/",
+    "verdict": "NOT Drop-In",
+    "pkg": "SOIC-16 WB (DW)",
+    "note": "ISO7241 routes 3 channels forward + 1 reverse (Channel D Pin 11->Pin 6) with EN1 on Pin 7; ISO7240 routes all 4 channels forward (Pin 6->Pin 11) with Pin 7 NC. Use active reel ISO7241CDWR for obsolete tube ISO7241CDW.",
+    "doc": "https://www.partvane.com/blog/tlk110pt-nrnd-industrial-ethernet-lvds-sourcing/"
+  },
+  {
+    "src": "INA122U",
+    "srcMfr": "Texas Instruments",
+    "srcUrl": "https://www.partvane.com/parts/texas-instruments/ina122u/",
+    "alt": "INA118P",
+    "altMfr": "Texas Instruments",
+    "altUrl": "https://www.partvane.com/parts/texas-instruments/ina118p/",
+    "verdict": "NOT Drop-In",
+    "pkg": "SOIC-8 / PDIP-8",
+    "note": "Same 8-pin instrumentation amplifier pinout, but 2-op-amp micropower INA122 (60 uA, 2.2-36 V) sets G = 5 + 200 kOhm/RG (min G=5), whereas 3-op-amp INA118 (350 uA, 4.5-36 V) sets G = 1 + 50 kOhm/RG. Use active reel INA122U/2K5 for obsolete tube INA122U.",
+    "doc": ""
+  },
+  {
+    "src": "LM5030MM/NOPB",
+    "srcMfr": "Texas Instruments",
+    "srcUrl": "https://www.partvane.com/parts/texas-instruments/lm5030mm-nopb/",
+    "alt": "LM5030MMX/NOPB",
+    "altMfr": "Texas Instruments",
+    "altUrl": "https://www.partvane.com/parts/texas-instruments/lm5030mm-nopb/",
+    "verdict": "Pin-Compatible",
+    "pkg": "VSSOP-10 (DGS, mark S73B)",
+    "note": "Per TI SNVS215D POA (4-Nov-2026), tube/cut-pack LM5030MM/NOPB is Obsolete; 3500/reel LM5030MMX/NOPB is identical Active Production silicon (mark S73B, MSL 1). Do NOT substitute WSON-10 LM5030SD/NOPB without PCB changes.",
+    "doc": "https://www.partvane.com/blog/ucc2813-vs-uc2843-and-lm5030-lm5025-pwm-replacement/"
+  },
+  {
+    "src": "MC34151PG",
+    "srcMfr": "onsemi",
+    "srcUrl": "https://www.partvane.com/parts/onsemi/mc34151pg/",
+    "alt": "MC33151PG",
+    "altMfr": "onsemi",
+    "altUrl": "https://www.partvane.com/parts/onsemi/mc34151pg/",
+    "verdict": "Pin-Compatible",
+    "pkg": "PDIP-8 (Case 626)",
+    "note": "Per onsemi MC34151/D Rev. 10 (Jul 2025), commercial 0..+70 C PDIP-8 MC34151PG is Discontinued; industrial -40..+85 C MC33151PG (50/rail) is the active pin-for-pin dual 1.5 A INVERTING driver upgrade.",
+    "doc": "https://www.partvane.com/obsolete/plcc-pdip-discontinued-industrial-ics/"
+  },
+  {
+    "src": "MC34151DR2G",
+    "srcMfr": "onsemi",
+    "srcUrl": "https://www.partvane.com/parts/onsemi/mc34151pg/",
+    "alt": "MC34152DR2G",
+    "altMfr": "onsemi",
+    "altUrl": "https://www.partvane.com/parts/onsemi/mc34152pg/",
+    "verdict": "NOT Drop-In",
+    "pkg": "SOIC-8 (Case 751)",
+    "note": "Identical DS0026 8-pin pinout, 6.5-18 V VCC and 1.5 A totem-pole outputs, but MC34151 / MC33151 is dual INVERTING whereas MC34152 / MC33152 is dual NON-INVERTING — swapping inverts MOSFET gate phase!",
+    "doc": ""
+  },
+  {
+    "src": "MC34163DWG",
+    "srcMfr": "onsemi",
+    "srcUrl": "https://www.partvane.com/parts/onsemi/mc34163dwg/",
+    "alt": "MC33163DWG",
+    "altMfr": "onsemi",
+    "altUrl": "https://www.partvane.com/parts/onsemi/mc34163dwg/",
+    "verdict": "Pin-Compatible",
+    "pkg": "SOIC-16W Heat-Tab (Case 751G)",
+    "note": "Per onsemi MC34163/D Rev. 9 (Apr 2025), both 0..+70 C MC34163DWG & DWR2G are Discontinued; -40..+85 C MC33163DWG (47/rail) and MC33163DWR2G (1000/reel, MSL 1) are exact 40 V / 3.4 A drop-in replacements.",
+    "doc": ""
+  },
+  {
+    "src": "SN75174DW",
+    "srcMfr": "Texas Instruments",
+    "srcUrl": "https://www.partvane.com/parts/texas-instruments/sn75174dw/",
+    "alt": "SN75174N",
+    "altMfr": "Texas Instruments",
+    "altUrl": "https://www.partvane.com/parts/texas-instruments/sn75174dw/",
+    "verdict": "NOT Drop-In",
+    "pkg": "SOIC-20 WB vs PDIP-16",
+    "note": "Same quad RS-422/485 driver silicon, but SMD SN75174DW / Active SN75174DWR is 20-pin wide SOIC (inserting 4 NC pins at Pins 3, 7, 13, 17) whereas SN75174N is 16-pin through-hole PDIP! Use Active 2000/reel SN75174DWR for DW pads.",
+    "doc": ""
+  },
+  {
+    "src": "ISO721DR",
+    "srcMfr": "Texas Instruments",
+    "srcUrl": "https://www.partvane.com/parts/texas-instruments/iso721d/",
+    "alt": "ISO722DR",
+    "altMfr": "Texas Instruments",
+    "altUrl": "https://www.partvane.com/parts/texas-instruments/iso721d/",
+    "verdict": "Conditional Cross",
+    "pkg": "SOIC-8 Narrow (D)",
+    "note": "Per TI SLLS629O, ISO721 ties BOTH Pins 5 & 7 to GND2, whereas ISO722 assigns Pin 7 to active-LOW output enable (/EN): works if your PCB grounds Pin 7, but disables OUT high-Z if Pin 7 is tied high!",
+    "doc": "https://www.partvane.com/blog/iso7220-vs-iso7720-and-iso7230-iso7730-digital-isolator-guide/"
+  },
+  {
+    "src": "UCC2808DTR-1",
+    "srcMfr": "Texas Instruments",
+    "srcUrl": "https://www.partvane.com/parts/texas-instruments/ucc2808d-1/",
+    "alt": "UCC2808DTR-2",
+    "altMfr": "Texas Instruments",
+    "altUrl": "https://www.partvane.com/parts/texas-instruments/ucc2808d-1/",
+    "verdict": "NOT Drop-In",
+    "pkg": "SOIC-8 (D)",
+    "note": "Identical 8-pin push-pull BiCMOS PWM pinout per TI SLUS168F, but -1 (mark 2808-1) requires 12.5 V start / 8.3 V min UVLO for off-line bootstrap windings, whereas -2 (2808-2) starts at 4.3 V / 4.1 V for low-voltage DC-DC.",
+    "doc": ""
   }
 ];
-
 function normPn(s) {
   return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 }

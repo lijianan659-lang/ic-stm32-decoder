@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ic-stm32-decoder"
-version = "1.7.0"
-description = "Zero-dependency IC top marking lookup (210 SMD codes), cross-reference trap checker (48 pairs), SMD IC package dimensions (16 JEDEC/EIAJ outlines), IC date code decoder, and STM32 part number decoder."
+version = "1.8.0"
+description = "Zero-dependency IC top marking lookup (242 SMD codes), cross-reference trap checker (60 pairs), SMD IC package dimensions (16 JEDEC/EIAJ outlines), IC date code decoder, and STM32 part number decoder."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

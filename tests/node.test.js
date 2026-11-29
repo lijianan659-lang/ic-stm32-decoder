@@ -298,7 +298,7 @@ test('IC Top Marking lookup resolves cryptic SMD codes, wildcards, and companion
   assert.equal(ncv.ok, true);
   assert.equal(ncv.matches[0].mpn, 'NCV7446MW0R2G');
 
-  assert.equal(VERIFIED_TOP_MARKINGS.length, 210);
+  assert.equal(VERIFIED_TOP_MARKINGS.length, 242);
 
   const pd25751 = lookupTopMarking('25751D BG');
   assert.equal(pd25751.ok, true);
@@ -333,10 +333,23 @@ test('IC Top Marking lookup resolves cryptic SMD codes, wildcards, and companion
   const c15 = lookupTopMarking('C15');
   assert.equal(c15.ok, true);
   assert.match(c15.matches[0].mpn, /LMV7219M7\/NOPB/);
+
+  const vp10 = lookupTopMarking('VP10 2512');
+  assert.equal(vp10.ok, true);
+  assert.match(vp10.matches[0].mpn, /SN65HVD10/);
+  assert.deepEqual(vp10.dateTokens, ['2512']);
+
+  const is721m = lookupTopMarking('IS721M');
+  assert.equal(is721m.ok, true);
+  assert.match(is721m.matches[0].mpn, /ISO721M/);
+
+  const v3151 = lookupTopMarking('3151V');
+  assert.equal(v3151.ok, true);
+  assert.equal(v3151.matches[0].mpn, 'MC33151VDR2G');
 });
 
 test('IC Cross-Reference lookup resolves drop-in vs NOT Drop-In substitution traps', () => {
-  assert.equal(VERIFIED_CROSS_REFERENCES.length, 48);
+  assert.equal(VERIFIED_CROSS_REFERENCES.length, 60);
   const mcp = lookupCrossReference('MCP2551-I/SN');
   assert.equal(mcp.ok, true);
   assert.equal(mcp.matches[0].alt, 'TCAN1057AVDRQ1');
@@ -350,6 +363,15 @@ test('IC Cross-Reference lookup resolves drop-in vs NOT Drop-In substitution tra
   assert.equal(fpd.ok, true);
   assert.equal(fpd.matches[0].alt, 'DS90UB913ATRTVRQ1');
   assert.match(fpd.matches[0].note, /25 MHz/);
+
+  const mc151 = lookupCrossReference('MC34151PG');
+  assert.equal(mc151.ok, true);
+  assert.equal(mc151.matches[0].alt, 'MC33151PG');
+  assert.equal(mc151.matches[0].verdict, 'Pin-Compatible');
+
+  const iso721 = lookupCrossReference('ISO721DR');
+  assert.equal(iso721.ok, true);
+  assert.equal(iso721.matches[0].alt, 'ISO722DR');
 });
 
 test('SMD IC Package Dimensions lookup resolves JEDEC vs EIAJ width traps', () => {

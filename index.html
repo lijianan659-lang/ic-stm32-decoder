@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ic-stm32-decoder v1.7.0 — Open-Source IC Top Marking, Cross-Ref, Package Dim, Date Code &amp; STM32 Decoder</title>
-  <meta name="description" content="Zero-dependency JavaScript (ESM) and Python 3 toolkit for datasheet-verified IC top markings (210 SMD codes), cross-reference substitution traps (48 pairs), SMD package dimensions (16 outlines), YYWW/Julian/onsemi/NSC date codes, and STM32 part numbers.">
+  <title>ic-stm32-decoder v1.8.0 — Open-Source IC Top Marking, Cross-Ref, Package Dim, Date Code &amp; STM32 Decoder</title>
+  <meta name="description" content="Zero-dependency JavaScript (ESM) and Python 3 toolkit for datasheet-verified IC top markings (242 SMD codes), cross-reference substitution traps (60 pairs), SMD package dimensions (16 outlines), YYWW/Julian/onsemi/NSC date codes, and STM32 part numbers.">
   <link rel="canonical" href="https://lijianan659-lang.github.io/ic-stm32-decoder/">
   <style>
     :root {
@@ -114,16 +114,16 @@
 <body>
   <header>
     <div class="wrap">
-      <span class="badge">v1.7.0 MIT</span>
+      <span class="badge">v1.8.0 MIT</span>
       <span class="badge">0 Dependencies</span>
       <span class="badge">Node.js ESM + Python 3</span>
       <h1>ic-stm32-decoder — IC Top Marking, Cross-Ref, Package Dimensions, Date Code &amp; STM32 Toolkit</h1>
       <p class="lead">
-        Open-source incoming quality control (IQC) and hardware engineering library for decoding cryptic SMD package markings (210 datasheet-verified entries), IC cross-reference &amp; EOL substitution traps (48 pairs), JEDEC vs EIAJ SMD package width traps (16 outlines), parallel ISO week / Julian / onsemi / National Semiconductor lot codes, and STM32 ordering suffixes.
+        Open-source incoming quality control (IQC) and hardware engineering library for decoding cryptic SMD package markings (242 datasheet-verified entries), IC cross-reference &amp; EOL substitution traps (60 pairs), JEDEC vs EIAJ SMD package width traps (16 outlines), parallel ISO week / Julian / onsemi / National Semiconductor lot codes, and STM32 ordering suffixes.
       </p>
       <p style="margin:0;font-size:14px">
         <a href="https://github.com/lijianan659-lang/ic-stm32-decoder">GitHub Repository</a> &middot;
-        <a href="https://github.com/lijianan659-lang/ic-stm32-decoder/releases/tag/v1.7.0">Release v1.7.0</a> &middot;
+        <a href="https://github.com/lijianan659-lang/ic-stm32-decoder/releases/tag/v1.8.0">Release v1.8.0</a> &middot;
         <a href="https://www.partvane.com/tools/">PartVane IC Engineering Tools Hub</a>
       </p>
     </div>
@@ -135,7 +135,7 @@
 
     <div class="grid3">
       <div class="card">
-        <h3>1. IC Top Marking Lookup (210 Codes)</h3>
+        <h3>1. IC Top Marking Lookup (242 Codes)</h3>
         <label for="in-mark">Package Top Marking or MPN</label>
         <input id="in-mark" value="UB913SQ 2518" autocomplete="off" spellcheck="false">
         <div class="chips" data-target="in-mark">
@@ -150,7 +150,7 @@
       </div>
 
       <div class="card">
-        <h3>2. IC Cross-Ref &amp; EOL Trap Checker (48 Pairs)</h3>
+        <h3>2. IC Cross-Ref &amp; EOL Trap Checker (60 Pairs)</h3>
         <label for="in-cr">Source or Substitute MPN</label>
         <input id="in-cr" value="DS90UB913QSQ/NOPB" autocomplete="off" spellcheck="false">
         <div class="chips" data-target="in-cr">
@@ -215,12 +215,12 @@
         <tr>
           <td><strong>IC Top Marking &amp; SMD Code Lookup</strong></td>
           <td><a href="https://www.partvane.com/tools/ic-marking-decoder/">partvane.com/tools/ic-marking-decoder/</a></td>
-          <td>210 datasheet-verified markings across TI, STMicroelectronics, onsemi, Microchip, Nexperia, Vishay &amp; Panasonic, flagging shared-marking substitution traps.</td>
+          <td>242 datasheet-verified markings across TI, STMicroelectronics, onsemi, Microchip, Nexperia, Vishay &amp; Panasonic, flagging shared-marking substitution traps.</td>
         </tr>
         <tr>
           <td><strong>IC Cross-Reference &amp; Drop-In Trap Checker</strong></td>
           <td><a href="https://www.partvane.com/tools/cross-reference/">partvane.com/tools/cross-reference/</a></td>
-          <td>48 datasheet-backed drop-in vs conditional crosses catching FPD-Link III PCLK (10 vs 25 MHz), gain (8.0 vs 8.2), UVLO (10.5 vs 16 V) &amp; Pin-5 VREF/VIO traps.</td>
+          <td>60 datasheet-backed drop-in vs conditional crosses catching FPD-Link III PCLK (10 vs 25 MHz), gain (8.0 vs 8.2), UVLO (10.5 vs 16 V) &amp; Pin-5 VREF/VIO traps.</td>
         </tr>
         <tr>
           <td><strong>SMD IC Package Dimensions &amp; Trap Checker</strong></td>
@@ -269,6 +269,8 @@ python3 -m ic_stm32_decoder onsemi GJ</code></pre>
 
     <h2>Related Datasheet Suffix &amp; Substitution Engineering Notes</h2>
     <ul style="color:var(--mu);font-size:14px">
+      <li><a href="https://www.partvane.com/blog/iso7220-vs-iso7720-and-iso7230-iso7730-digital-isolator-guide/">ISO721, ISO7220 &amp; ISO7230 vs ISO7720 &amp; ISO7730 Digital Isolator Guide</a> &mdash; shipping-tube EOL vs active reels, blank default-HIGH vs <code>F</code>-suffix default-LOW fail-safe, TTL vs CMOS input thresholds, and Pin-7 enable traps.</li>
+      <li><a href="https://www.partvane.com/blog/ucc2813-vs-uc2843-and-lm5030-lm5025-pwm-replacement/">UCC2813 vs UC2843, LM5030 &amp; LM5025 PWM Guide</a> &mdash; why 12 V BiCMOS <code>UCC2813D-0</code> is not plug-in compatible with 30 V <code>UC2843N</code>, plus <code>S73B</code> VSSOP vs WSON traps.</li>
       <li><a href="https://www.partvane.com/blog/ds90ub913q-vs-ds90ub913a-ds90ub914q-fpd-link-iii-guide/">DS90UB913QSQ/NOPB vs DS90UB913A-Q1 &amp; DS90UB914QSQ/NOPB FPD-Link III Guide</a> &mdash; the 10 MHz vs 25 MHz minimum pixel clock (PCLK) floor, STP vs Power-over-Coax (PoC), and <code>UB913SQ</code> vs <code>UB913AQ</code> MSL-3 reels.</li>
       <li><a href="https://www.partvane.com/blog/tl494-vs-tl594-vs-uc3525a-pwm-replacement/">TL494 vs TL594 &amp; UC3525A vs UC2527A PWM Replacement Guide</a> &mdash; 5% vs 1% VREF, UVLO threshold &amp; complementary output inversion traps.</li>
       <li><a href="https://www.partvane.com/obsolete/plcc-pdip-discontinued-industrial-ics/">Discontinued PLCC &amp; Through-Hole PDIP Industrial ICs</a> &mdash; package discontinuation &amp; shared-marking traps for <code>DAC7724NB</code>, <code>TLC2543IFN</code>, <code>MC33153PG</code>, <code>MC34152PG</code> &amp; <code>TPIC6B595N</code>.</li>
@@ -299,7 +301,7 @@ python3 -m ic_stm32_decoder onsemi GJ</code></pre>
       const r = lookupTopMarking(v);
       const box = document.getElementById('out-mark');
       if (!r.ok) {
-        box.innerHTML = `<span style="color:var(--warn)">No verified match in the 210-entry table.</span> Never guess an unknown SMD marking — check <a href="https://www.partvane.com/tools/ic-marking-decoder/">full lookup &amp; TI/onsemi guides</a>.`;
+        box.innerHTML = `<span style="color:var(--warn)">No verified match in the 242-entry table.</span> Never guess an unknown SMD marking — check <a href="https://www.partvane.com/tools/ic-marking-decoder/">full lookup &amp; TI/onsemi guides</a>.`;
         return;
       }
       const m = r.matches[0];
@@ -315,7 +317,7 @@ python3 -m ic_stm32_decoder onsemi GJ</code></pre>
       const r = lookupCrossReference(v);
       const box = document.getElementById('out-cr');
       if (!r.ok) {
-        box.innerHTML = `<span style="color:var(--warn)">Not in 48-pair table.</span> Check <a href="https://www.partvane.com/tools/cross-reference/">full Cross-Reference Checker</a>.`;
+        box.innerHTML = `<span style="color:var(--warn)">Not in 60-pair table.</span> Check <a href="https://www.partvane.com/tools/cross-reference/">full Cross-Reference Checker</a>.`;
         return;
       }
       const m = r.matches[0];
