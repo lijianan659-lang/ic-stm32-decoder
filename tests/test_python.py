@@ -187,15 +187,19 @@ class TestIcStm32Decoder(unittest.TestCase):
             ["marking", "VP10", "2512", "--json"],
             ["marking", "IS721M", "--json"],
             ["marking", "3151V", "--json"],
+            ["marking", "28070A", "2518", "--json"],
+            ["marking", "HC138", "--json"],
             ["crossref", "MC34151PG", "--json"],
             ["crossref", "ISO721DR", "--json"],
             ["crossref", "MCP2551-I/SN", "--json"],
             ["crossref", "DAC7724NB", "--json"],
             ["crossref", "DS90UB913QSQ/NOPB", "--json"],
+            ["crossref", "UCC21520DWR", "--json"],
+            ["crossref", "TJA1050T", "--json"],
             ["package", "SOIC-8", "--json"],
         ]
-        self.assertEqual(len(VERIFIED_TOP_MARKINGS), 242)
-        self.assertEqual(len(VERIFIED_CROSS_REFERENCES), 60)
+        self.assertEqual(len(VERIFIED_TOP_MARKINGS), 274)
+        self.assertEqual(len(VERIFIED_CROSS_REFERENCES), 72)
         self.assertEqual(len(VERIFIED_PACKAGE_DIMENSIONS), 16)
         self.assertEqual(lookup_top_marking("25751D BG")["matches"][0]["mpn"], "TPS25751DREFR")
         self.assertEqual(lookup_top_marking("NV7344-3")["matches"][0]["mpn"], "NCV7344MW3R2G")

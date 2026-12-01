@@ -712,6 +712,158 @@ VERIFIED_CROSS_REFERENCES: list[dict[str, Any]] = [{'src': 'AMC1200BDWVR',
   'note': 'Identical 8-pin push-pull BiCMOS PWM pinout per TI SLUS168F, but -1 (mark 2808-1) '
           'requires 12.5 V start / 8.3 V min UVLO for off-line bootstrap windings, whereas -2 '
           '(2808-2) starts at 4.3 V / 4.1 V for low-voltage DC-DC.',
+  'doc': ''},
+ {'src': 'MC1488N',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/mc1488n/',
+  'alt': 'SN75188N',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'Pin-Compatible',
+  'pkg': 'PDIP-14 (N)',
+  'note': 'Exact SLLS094C silicon and PDIP-14 pin-for-pin drop-in for Obsolete MC1488N (0..70 C, '
+          '+/-7.5..15 V RS-232); use Active 2500/reel SN75188DR for Obsolete tube SOIC-14 '
+          'SN75188D.',
+  'doc': 'https://www.partvane.com/blog/sn75172-sn75173-and-mc1488-rs232-rs485-tube-eol-guide/'},
+ {'src': 'TL16CP554AIPM',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tl16cp554aipm/',
+  'alt': 'TL16C554AFN',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'LQFP-64 vs PLCC-68',
+  'note': 'Obsolete TL16CP554AIPM is 64-pin LQFP (-40..85 C, omits TXRDY/RXRDY/INTN), whereas '
+          'Active TL16C554AFN is 68-pin PLCC (0..70 C) and TL16C554AIPN is 80-pin LQFP — requires '
+          'PCB respin.',
+  'doc': 'https://www.partvane.com/blog/sn75172-sn75173-and-mc1488-rs232-rs485-tube-eol-guide/'},
+ {'src': 'SG2524D',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/sg2524d/',
+  'alt': 'SG3524DR',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'SOIC-16 (D, 3.91 mm)',
+  'note': 'NRND industrial SG2524D (-25..85 C, 4.8-5.2 V VREF, 5 mV max VIO) should replace with '
+          '2500/reel SG2524DR (MSL 1), NOT commercial SG3524DR (0..70 C, 4.6-5.4 V VREF, 10 mV max '
+          'VIO).',
+  'doc': ''},
+ {'src': 'OPA541AM',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/opa541am/',
+  'alt': 'OPA541AP',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'TO-3 (8-pin) vs TO-220 (11-pin)',
+  'note': 'NRND 8-pin TO-3 metal-can OPA541AM has an electrically isolated case (3 C/W RthetaJC); '
+          'Active 11-pin TO-220 OPA541AP has a completely different footprint AND its tab is '
+          'internally tied to -VS!',
+  'doc': ''},
+ {'src': 'TL7705ACP',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tl7705acp/',
+  'alt': 'TL7705ACPSR',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'PDIP-8 vs SO-8 (5.30 mm)',
+  'note': 'NRND PDIP-8 TL7705ACP requires narrow 3.91 mm SOIC-8 TL7705ACD (mark 7705AC) on '
+          'standard SOIC pads; TL7705ACPSR (mark T7705A) is wide 5.30 mm EIAJ SO-8, and TL7702A '
+          'triggers at 2.53 V instead of 4.55 V.',
+  'doc': ''},
+ {'src': 'LM2575HVN-5.0/NOPB',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/lm2575hvn-5-0-nopb/',
+  'alt': 'LM2575T-5.0/NOPB',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'PDIP-16 vs TO-220-5',
+  'note': 'Two traps: Obsolete PDIP-16 LM2575HVN-5.0 is rated to 60 V IN (63 V abs max) whereas '
+          'non-HV LM2575T-5.0 is capped at 40 V IN AND uses a 5-pin TO-220 footprint; use TO-220-5 '
+          'LM2575HVT-5.0 only with footprint change.',
+  'doc': ''},
+ {'src': 'TMAG5273A1QDBVR',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tmag5273a1qdbvr/',
+  'alt': 'TMAG5273B1QDBVR',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'SOT-23-6 (DBV)',
+  'note': 'Identical SOT-23-6 footprint, but TMAG5273A1 (mark 52A1) boots at 7-bit I2C address '
+          '0x35 whereas TMAG5273B1 (mark 52B1) boots at 0x22 (C1=0x78, D1=0x44); x2 variants shift '
+          'magnetic range to +/-133/266 mT.',
+  'doc': ''},
+ {'src': 'TJA1050T',
+  'srcMfr': 'NXP Semiconductors',
+  'srcUrl': 'https://www.partvane.com/parts/nxp/tja1050t/',
+  'alt': 'MCP2551-I/SN',
+  'altMfr': 'Microchip Technology',
+  'altUrl': 'https://www.partvane.com/parts/microchip/mcp2551-i-sn/',
+  'verdict': 'Conditional Cross',
+  'pkg': 'SOIC-8 (D / SN, 3.9 mm)',
+  'note': 'Both are 5 V-only 1 Mbps ISO 11898 CAN transceivers in 3.9 mm SOIC-8 with Pin 5 = VREF '
+          '(VCC/2, unlike SPLIT on MCP2561 or 1.7-5.5 V VIO on TCAN1057AV). However, Pin 8 is S '
+          '(digital Silent mode, active-HIGH disables TX only, no slope control) on TJA1050T vs RS '
+          '(analog slope-control resistor + standby) on NRND MCP2551; check Pin-8 resistor/MCU '
+          'drive before swapping.',
+  'doc': 'https://www.partvane.com/blog/mcp2551-vs-mcp2561-vs-tcan1057a-can-replacement/'},
+ {'src': 'UCC21520DWR',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/ucc21520dwr/',
+  'alt': 'UCC21520ADWR',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'SOIC-16 WB (DW)',
+  'note': 'Identical 16-pin wide SOIC pinout, 4 A / 6 A drive and 5.7 kVRMS reinforced isolation '
+          'per TI SLUSCJ9F, but UCC21520DWR (mark UCC21520) has 8 V VDD UVLO (8.5 V typ rising, '
+          '9.2-25 V rec.) whereas UCC21520ADWR (mark UCC21520A) has 5 V UVLO (6.0 V typ rising, '
+          '6.5-25 V rec.). Swapping UCC21520DWR onto a 6.5-8 V rail locks outputs low; swapping '
+          'ADWR onto SiC/IGBT loses 8 V UVLO protection.',
+  'doc': ''},
+ {'src': 'UCC28070APWR',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/ucc28070apwr/',
+  'alt': 'UCC28070PWR',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'Conditional Cross',
+  'pkg': 'TSSOP-20 (PW)',
+  'note': 'Pin-identical 20-pin TSSOP 2-phase interleaved CCM PFC controllers per TI SLUSAW0C (Jul '
+          '2025), but UCC28070APWR (mark 28070A) operates from 10 kHz to 300 kHz for high-power '
+          'IGBT PFC stages whereas non-A UCC28070PWR (mark 28070) stops at 30 kHz minimum. '
+          'UCC28070APWR can replace UCC28070PWR at >=30 kHz, never the reverse below 30 kHz.',
+  'doc': ''},
+ {'src': 'OPA2134PA',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/opa2134pa/',
+  'alt': 'OPA134PA',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'PDIP-8 (P)',
+  'note': 'Both are SoundPlus FET audio op amps in 8-pin PDIP per TI SBOS058B, but OPA2134PA is '
+          'DUAL (Pin 1 = OUT A, Pin 7 = OUT B, Pin 8 = V+) whereas OPA134PA is SINGLE (Pin 6 = '
+          "OUT, Pin 7 = V+, Pins 1/5/8 = NC). Plugging one into the other's socket shorts V+ power "
+          'to an op-amp output!',
+  'doc': ''},
+ {'src': 'UCC12041QDVERQ1',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/ucc12041qdverq1/',
+  'alt': 'UCC12051QDVERQ1',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'Conditional Cross',
+  'pkg': 'SO-MOD-16 (DVE)',
+  'note': 'Identical 16-pin wide DVE (10.3 x 7.5 x 2.65 mm) footprint, 500 mW output and SEL '
+          '(5.0/5.4/3.3/3.7 V) pinout, but UCC12041-Q1 (SLUSEE6) is 3 kVRMS Basic isolation (850 '
+          'VRMS working, 5 kVPK surge) whereas UCC12051-Q1 is 5 kVRMS Reinforced isolation (1200 '
+          'VRMS working, 10 kVPK surge). UCC12051-Q1 upgrades UCC12041-Q1, never downgrade '
+          'Reinforced safety barriers to UCC12041-Q1.',
   'doc': ''}]
 
 def _norm_pn(s: str) -> str:

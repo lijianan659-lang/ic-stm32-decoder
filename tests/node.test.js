@@ -298,7 +298,7 @@ test('IC Top Marking lookup resolves cryptic SMD codes, wildcards, and companion
   assert.equal(ncv.ok, true);
   assert.equal(ncv.matches[0].mpn, 'NCV7446MW0R2G');
 
-  assert.equal(VERIFIED_TOP_MARKINGS.length, 242);
+  assert.equal(VERIFIED_TOP_MARKINGS.length, 274);
 
   const pd25751 = lookupTopMarking('25751D BG');
   assert.equal(pd25751.ok, true);
@@ -346,10 +346,19 @@ test('IC Top Marking lookup resolves cryptic SMD codes, wildcards, and companion
   const v3151 = lookupTopMarking('3151V');
   assert.equal(v3151.ok, true);
   assert.equal(v3151.matches[0].mpn, 'MC33151VDR2G');
+
+  const pfc28070a = lookupTopMarking('28070A 2518');
+  assert.equal(pfc28070a.ok, true);
+  assert.match(pfc28070a.matches[0].mpn, /UCC28070APWR/);
+  assert.deepEqual(pfc28070a.dateTokens, ['2518']);
+
+  const hc138 = lookupTopMarking('HC138');
+  assert.equal(hc138.ok, true);
+  assert.match(hc138.matches[0].mpn, /SN74HC138DR/);
 });
 
 test('IC Cross-Reference lookup resolves drop-in vs NOT Drop-In substitution traps', () => {
-  assert.equal(VERIFIED_CROSS_REFERENCES.length, 60);
+  assert.equal(VERIFIED_CROSS_REFERENCES.length, 72);
   const mcp = lookupCrossReference('MCP2551-I/SN');
   assert.equal(mcp.ok, true);
   assert.equal(mcp.matches[0].alt, 'TCAN1057AVDRQ1');
@@ -372,6 +381,15 @@ test('IC Cross-Reference lookup resolves drop-in vs NOT Drop-In substitution tra
   const iso721 = lookupCrossReference('ISO721DR');
   assert.equal(iso721.ok, true);
   assert.equal(iso721.matches[0].alt, 'ISO722DR');
+
+  const ucc21520 = lookupCrossReference('UCC21520DWR');
+  assert.equal(ucc21520.ok, true);
+  assert.equal(ucc21520.matches[0].alt, 'UCC21520ADWR');
+  assert.equal(ucc21520.matches[0].verdict, 'NOT Drop-In');
+
+  const tja = lookupCrossReference('TJA1050T');
+  assert.equal(tja.ok, true);
+  assert.equal(tja.matches.some((m) => m.alt === 'MCP2551-I/SN'), true);
 });
 
 test('SMD IC Package Dimensions lookup resolves JEDEC vs EIAJ width traps', () => {
