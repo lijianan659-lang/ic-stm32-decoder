@@ -270,6 +270,7 @@ npm run test:all
 
 ## Obsolete & NRND Industrial Migration Guides
 
+- [Where to Buy Obsolete & Shortage TI, Analog Devices (LTC/LTM/HMC) & ST ICs Safely: Pre-Payment IQC Checklist](https://www.partvane.com/blog/where-to-buy-obsolete-and-shortage-ics-verification-guide/) ([306 Priority Line Card](https://www.partvane.com/line-card/))
 - [TMS320F28377D vs TMS320F28335, F28062 & C6746/C6747 TI Industrial DSP Selection & BGA/PowerPAD Suffix Traps](https://www.partvane.com/blog/tms320f28377d-vs-tms320f28335-and-c6746-dsp-selection-guide/)
 - [MC1488N, SN75172DW & SN75173D Tube EOL Guide: Drop-In Reels, Footprint Widths & RS-485/RS-232 Traps](https://www.partvane.com/blog/sn75172-sn75173-and-mc1488-rs232-rs485-tube-eol-guide/)
 - [ISO721, ISO7220 & ISO7230 vs ISO7720 & ISO7730 Digital Isolator Guide: Tube EOL, F-Suffix Fail-Safe, TTL vs CMOS & Pin-7 EN Traps](https://www.partvane.com/blog/iso7220-vs-iso7720-and-iso7230-iso7730-digital-isolator-guide/)
