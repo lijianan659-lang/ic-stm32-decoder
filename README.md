@@ -17,8 +17,8 @@ Need an instant visual breakdown or a shareable deep link for a BOM review, Slac
 
 | Online Engineering Tool | Direct URL & Shareable Deep-Link Example | What It Does |
 |---|---|---|
-| **Live IC Top Marking & SMD Code Lookup** | https://www.partvane.com/tools/ic-marking-decoder/<br>Example: [`?m=UB913SQ+2418`](https://www.partvane.com/tools/ic-marking-decoder/?m=UB913SQ+2418) | Match **274** datasheet-verified cryptic SOT-23/SC-70/VQFN/WSON/SOIC package markings (`UB913SQ`, `C15`, `ZAKX`, `PTSI`, `1M3Q`, `LB176Q`, `BL180`, `UCC21750Q`, `ISO1042Q1`, `NV7344-3`) + incoming-inspection traps |
-| **Live IC Cross-Reference & Trap Checker** | https://www.partvane.com/tools/cross-reference/<br>Example: [`?pn=DS90UB913QSQ%2FNOPB`](https://www.partvane.com/tools/cross-reference/?pn=DS90UB913QSQ%2FNOPB) | Verify **72** datasheet-backed drop-in vs conditional crosses (`DS90UB913Q` 10 MHz vs `913A-Q1` 25 MHz PCLK, `AMC1200B` 8.0 vs `AMC1301` 8.2 gain, `UCC2818` 10.5 V vs `UCC2817` 16 V UVLO, `XTR115` 2.5 V vs `XTR116` 4.096 V VREF) |
+| **Live IC Top Marking & SMD Code Lookup** | https://www.partvane.com/tools/ic-marking-decoder/<br>Example: [`?m=UB913SQ+2418`](https://www.partvane.com/tools/ic-marking-decoder/?m=UB913SQ+2418) | Match **296** datasheet-verified cryptic SOT-23/SC-70/VQFN/WSON/SOIC package markings (`UB913SQ`, `C15`, `ZAKX`, `PTSI`, `1M3Q`, `LB176Q`, `BL180`, `UCC21750Q`, `ISO1042Q1`, `NV7344-3`) + incoming-inspection traps |
+| **Live IC Cross-Reference & Trap Checker** | https://www.partvane.com/tools/cross-reference/<br>Example: [`?pn=DS90UB913QSQ%2FNOPB`](https://www.partvane.com/tools/cross-reference/?pn=DS90UB913QSQ%2FNOPB) | Verify **86** datasheet-backed drop-in vs conditional crosses (`DS90UB913Q` 10 MHz vs `913A-Q1` 25 MHz PCLK, `AMC1200B` 8.0 vs `AMC1301` 8.2 gain, `UCC2818` 10.5 V vs `UCC2817` 16 V UVLO, `XTR115` 2.5 V vs `XTR116` 4.096 V VREF) |
 | **SMD IC Package Dimensions & Trap Checker** | https://www.partvane.com/tools/ic-package-dimensions/<br>Example: [`?q=SOIC-8&fam=soic`](https://www.partvane.com/tools/ic-package-dimensions/?q=SOIC-8&fam=soic) | Compare **16** JEDEC vs EIAJ SMD IC outlines: SOIC-8 3.9 mm (`D`) vs 5.3 mm 208-mil (`PS`/`SIQ`) vs 11.5 mm `DWV`, Narrow vs Wide SOIC-16 (`D` vs `DW`), MSOP (`DGK`) vs TSSOP (`PW`), SOT-23 (`DBV`) vs SC-70 (`DCK`) |
 | **Live IC Date Code Decoder** | https://www.partvane.com/tools/date-code-decoder/<br>Example: [`?c=2243&century=2000`](https://www.partvane.com/tools/date-code-decoder/?c=2243&century=2000) | Parallel decoding of `YWW`, `YYWW`, `WWYY`, `YYMM`, `YYDDD` Julian, and `YY+` markings into ISO week calendar ranges |
 | **Manufacturer Date Code Formats Reference** | https://www.partvane.com/tools/date-code-formats/ | Full reference tables for **onsemi `AND8002/D`** 12-year two-letter codes and **National Semiconductor `SNOA039C`** 6-week periods |
@@ -253,8 +253,8 @@ npm run test:all
 
 ### 免登录在线交互版
 
-- **在线芯片丝印与 SMD 顶标反查器（274 条原厂丝印）**：https://www.partvane.com/tools/ic-marking-decoder/
-- **在线 IC 料号替代与 Pin-to-Pin 陷阱核对器（72 组对照）**：https://www.partvane.com/tools/cross-reference/
+- **在线芯片丝印与 SMD 顶标反查器（296 条原厂丝印）**：https://www.partvane.com/tools/ic-marking-decoder/
+- **在线 IC 料号替代与 Pin-to-Pin 陷阱核对器（86 组对照）**：https://www.partvane.com/tools/cross-reference/
 - **在线 IC 日期码解码器**：https://www.partvane.com/tools/date-code-decoder/
 - **原厂特殊日期码格式速查表（onsemi & National Semi）**：https://www.partvane.com/tools/date-code-formats/
 - **在线 STM32 料号尾缀解码器**：https://www.partvane.com/tools/stm32-part-number-decoder/
@@ -270,6 +270,7 @@ npm run test:all
 
 ## Obsolete & NRND Industrial Migration Guides
 
+- [TMS320F28377D vs TMS320F28335, F28062 & C6746/C6747 TI Industrial DSP Selection & BGA/PowerPAD Suffix Traps](https://www.partvane.com/blog/tms320f28377d-vs-tms320f28335-and-c6746-dsp-selection-guide/)
 - [MC1488N, SN75172DW & SN75173D Tube EOL Guide: Drop-In Reels, Footprint Widths & RS-485/RS-232 Traps](https://www.partvane.com/blog/sn75172-sn75173-and-mc1488-rs232-rs485-tube-eol-guide/)
 - [ISO721, ISO7220 & ISO7230 vs ISO7720 & ISO7730 Digital Isolator Guide: Tube EOL, F-Suffix Fail-Safe, TTL vs CMOS & Pin-7 EN Traps](https://www.partvane.com/blog/iso7220-vs-iso7720-and-iso7230-iso7730-digital-isolator-guide/)
 - [UCC2813 vs UC2843, LM5030 & LM5025 Obsolete/NRND Industrial PWM Controller Replacement Guide](https://www.partvane.com/blog/ucc2813-vs-uc2843-and-lm5030-lm5025-pwm-replacement/)

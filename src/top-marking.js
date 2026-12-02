@@ -93,11 +93,11 @@ export const VERIFIED_TOP_MARKINGS = [
     "mfr": "Microchip Technology",
     "pkg": "SOT-23-6 (CH)",
     "kind": "Wildcard SMD",
+    "pat": "^AJ[A-Z0-9]{2}$",
     "src": "Microchip DS22039D Section 8.1",
     "trap": "First two letters set factory I2C address bits: AJ = A0 (00), AP = A1 (01), AQ = A2 (10), AR = A3 (11); last two characters (NN) are Microchip's alphanumeric traceability code.",
     "pageUrl": "https://www.partvane.com/parts/microchip-technology/mcp4725a0t-e-ch/",
-    "datasheetUrl": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf",
-    "pat": "^AJ[A-Z0-9]{2}$"
+    "datasheetUrl": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf"
   },
   {
     "mark": "APNN",
@@ -105,11 +105,11 @@ export const VERIFIED_TOP_MARKINGS = [
     "mfr": "Microchip Technology",
     "pkg": "SOT-23-6 (CH)",
     "kind": "Wildcard SMD",
+    "pat": "^AP[A-Z0-9]{2}$",
     "src": "Microchip DS22039D Section 8.1",
     "trap": "I2C address option A1 (AP + 2-char trace code). Will NACK firmware written for A0 (AJNN) if A0 pin is tied the same way.",
     "pageUrl": "https://www.partvane.com/parts/microchip-technology/mcp4725a0t-e-ch/",
-    "datasheetUrl": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf",
-    "pat": "^AP[A-Z0-9]{2}$"
+    "datasheetUrl": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf"
   },
   {
     "mark": "AQNN",
@@ -117,11 +117,11 @@ export const VERIFIED_TOP_MARKINGS = [
     "mfr": "Microchip Technology",
     "pkg": "SOT-23-6 (CH)",
     "kind": "Wildcard SMD",
+    "pat": "^AQ[A-Z0-9]{2}$",
     "src": "Microchip DS22039D Section 8.1",
     "trap": "I2C address option A2 (AQ + 2-char trace code); not firmware drop-in for A0 (AJNN) without changing I2C target address.",
     "pageUrl": "https://www.partvane.com/parts/microchip-technology/mcp4725a0t-e-ch/",
-    "datasheetUrl": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf",
-    "pat": "^AQ[A-Z0-9]{2}$"
+    "datasheetUrl": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf"
   },
   {
     "mark": "ARNN",
@@ -129,11 +129,11 @@ export const VERIFIED_TOP_MARKINGS = [
     "mfr": "Microchip Technology",
     "pkg": "SOT-23-6 (CH)",
     "kind": "Wildcard SMD",
+    "pat": "^AR[A-Z0-9]{2}$",
     "src": "Microchip DS22039D Section 8.1",
     "trap": "I2C address option A3 (AR + 2-char trace code) in SOT-23-6.",
     "pageUrl": "https://www.partvane.com/parts/microchip-technology/mcp4725a0t-e-ch/",
-    "datasheetUrl": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf",
-    "pat": "^AR[A-Z0-9]{2}$"
+    "datasheetUrl": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf"
   },
   {
     "mark": "1M3Q",
@@ -3016,6 +3016,248 @@ export const VERIFIED_TOP_MARKINGS = [
     "trap": "Two-line mark TMS320 / F28377DZWTS (MSL 3, 90/JEDEC tray, -40..125 C S junction grade); distinguish from -40..105 C ZWTT and CLB-enabled F28379DZWTS.",
     "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320f28377dzwts/",
     "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320f28377d.pdf"
+  },
+  {
+    "mark": "OUQI",
+    "mpn": "OPA1662AIDGKR / OPA1662AIDGK",
+    "mfr": "Texas Instruments",
+    "pkg": "VSSOP-8 (DGK, 3x3 mm)",
+    "kind": "Cryptic SMD",
+    "src": "TI SBOS489A POA (29-Nov-2026)",
+    "trap": "Cryptic 4-letter code OUQI has zero digits matching 1662 (MSL 1); SOIC-8 sibling OPA1662AIDR is marked OP1662 (MSL 2).",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/opa1662aidgkr/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/opa1662.pdf"
+  },
+  {
+    "mark": "D860",
+    "mpn": "DAC8560IADGKR / IB / IC / ID",
+    "mfr": "Texas Instruments",
+    "pkg": "VSSOP-8 (DGK, 3x3 mm)",
+    "kind": "Shared Marking",
+    "src": "TI SLAS464C POA (10-Nov-2025)",
+    "trap": "Shared cryptic code D860 is printed identically across IA (+/-12 LSB, 25 ppm/C max), IB (+/-8 LSB, 25 ppm/C), IC (+/-12 LSB, 5 ppm/C max) and ID (+/-8 LSB, 5 ppm/C max) grades! Verify TI reel barcode. MSL 2.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/dac8560iadgkr/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/dac8560.pdf"
+  },
+  {
+    "mark": "OPA 2277U A",
+    "mpn": "OPA2277UA/2K5 / OPA2277UA",
+    "mfr": "Texas Instruments",
+    "pkg": "SOIC-8 (D, 3.9 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SBOS079C POA (23-Nov-2026)",
+    "trap": "Three-line mark OPA / 2277U / A denotes UA grade (+/-50 uV max VOS, +/-1 uV/C max drift, MSL 3); tighter U-grade omits line-3 'A', and VSON-8 AIDRMT (mark BHZ) swaps Pin 7 & Pin 8!",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/opa2277ua-2k5/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/opa2277.pdf"
+  },
+  {
+    "mark": "OPA 2604AU",
+    "mpn": "OPA2604AU/2K5 / OPA2604AU",
+    "mfr": "Texas Instruments",
+    "pkg": "SOIC-8 (D, 3.9 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SBOS006A POA",
+    "trap": "Discontinued +/-24 V Burr-Brown FET audio op-amp (two-line OPA / 2604AU, MSL 3) — high grey-market remark risk; verify JFET pA Ib & mold geometry.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/opa2604au-2k5/",
+    "datasheetUrl": "https://web.archive.org/web/20180517093902id_/http://www.ti.com:80/lit/ds/symlink/opa2604.pdf"
+  },
+  {
+    "mark": "UCC14340-Q1",
+    "mpn": "UCC14340QDWNR (UCC14340QDWNRQ1)",
+    "mfr": "Texas Instruments",
+    "pkg": "SO-MOD-36 (DWN)",
+    "kind": "Truncated MPN",
+    "src": "TI SLUSEV9A POA (6-Feb-2026)",
+    "trap": "15 V-input 3 kVRMS Basic isolated bias module (MSL 3, 750/reel); do not mix with 24 V-input UCC14240-Q1 or 5 kVRMS Reinforced UCC14341-Q1.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/ucc14340qdwnr/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/ucc14340-q1.pdf"
+  },
+  {
+    "mark": "M430F2418T",
+    "mpn": "MSP430F2418TPMR / MSP430F2418TPM",
+    "mfr": "Texas Instruments",
+    "pkg": "LQFP-64 (PM, 10x10 mm)",
+    "kind": "Truncated MPN",
+    "src": "TI SLAS541M POA (9-Nov-2025)",
+    "trap": "Trailing 'T' confirms -40..+105 C extended industrial grade (MSL 3, 116 KB Flash + 8 KB RAM); beware M430F2419T halves SRAM to 4 KB!",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/msp430f2418tpmr/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/msp430f2418.pdf"
+  },
+  {
+    "mark": "F28335PGFA",
+    "mpn": "TMS320F28335PGFA",
+    "mfr": "Texas Instruments",
+    "pkg": "LQFP-176 (PGF, 24x24 mm)",
+    "kind": "Truncated MPN",
+    "src": "TI SPRS439Q POA (7-Nov-2025)",
+    "trap": "Drops 'TMS320' prefix on 176-LQFP top mark (MSL 3, -40..85 C, 150 MHz FPU); distinguish from fixed-point F28232PGFA and -40..125 C HLQFP F28335PTPS.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320f28335pgfa/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320f28335.pdf"
+  },
+  {
+    "mark": "320F2810PBKA",
+    "mpn": "TMS320F2810PBKA",
+    "mfr": "Texas Instruments",
+    "pkg": "LQFP-128 (PBK, 14x14 mm)",
+    "kind": "Truncated MPN",
+    "src": "TI SPRS174V POA (18-Sep-2026)",
+    "trap": "Drops 'TMS' prefix on 128-LQFP (MSL 2, -40..85 C, 64Kx16 Flash); PBKS/PBKQ extend temp to -40..125 C while 320F2811PBKA doubles Flash.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320f2810pbka/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320f2810.pdf"
+  },
+  {
+    "mark": "TMS320VC33PGE A120",
+    "mpn": "TMS320VC33PGEA120",
+    "mfr": "Texas Instruments",
+    "pkg": "LQFP-144 (PGE, 20x20 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SPRS087E POA (1-Nov-2025)",
+    "trap": "Second line 'A120' confirms -40..+100 C industrial 120 MFLOPS grade (MSL 1); commercial PGE120 omits 'A120' and 150 MFLOPS prints '-150'.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320vc33pgea120/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320vc33.pdf"
+  },
+  {
+    "mark": "TMS320C55 32AZAY05",
+    "mpn": "TMS320C5532AZAY05",
+    "mfr": "Texas Instruments",
+    "pkg": "NFBGA-144 (ZAY, 12x12 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SPRS737C POA (10-Nov-2025)",
+    "trap": "Splits family across two lines (TMS320C55 / 32AZAY05): 50 MHz, -10..+70 C, MSL 3; industrial -40..+85 C prints 32AZAYA05 and 100 MHz prints 32AZAY10.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320c5532azay05/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320c5532.pdf"
+  },
+  {
+    "mark": "DM6446BZWT",
+    "mpn": "TMS320DM6446BZWT",
+    "mfr": "Texas Instruments",
+    "pkg": "NFBGA-361 (ZWT, 16x16 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SPRS283H POA (7-Nov-2026)",
+    "trap": "Multi-line mark DM6446BZWT / TMS320 / DAVINCI (silicon rev B 2.3, 594/297 MHz, 0..85 C, MSL 3); distinguish from 810 MHz DM6446BZWT8 and -40..105 C DM6446BZWTA.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320dm6446bzwt/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320dm6446.pdf"
+  },
+  {
+    "mark": "TMS320 C6746EZCE D450",
+    "mpn": "TMS320C6746EZCED4",
+    "mfr": "Texas Instruments",
+    "pkg": "NFBGA-361 (ZCE, 13x13 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SPRS591F POA (7-Oct-2025)",
+    "trap": "Line 3 prints 'D450' for the 456 MHz -40..90 C 'D4' order code (0.65 mm ZCE-361, MSL 3); 375 MHz -40..105 C EZCEA3 prints 'A375'.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320c6746ezced4/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320c6746.pdf"
+  },
+  {
+    "mark": "TMS320 C6747DZKBD4",
+    "mpn": "TMS320C6747DZKBD4",
+    "mfr": "Texas Instruments",
+    "pkg": "PBGA-256 (ZKB, 17x17 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SPRS377F POA (10-Nov-2025)",
+    "trap": "456 MHz (1.3 V CVDD) -40..90 C TJ D4 grade in 1.0 mm 256-ball ZKB BGA (MSL 3); 375 MHz extended A3 prints C6747DZKBA3, and 361-ball DDR2 C6746EZCED4 is NOT pin-compatible.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320c6747dzkbd4/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320c6747.pdf"
+  },
+  {
+    "mark": "320F28062PZT",
+    "mpn": "TMS320F28062PZT / TMS320F28062PZTR",
+    "mfr": "Texas Instruments",
+    "pkg": "LQFP-100 (PZ, 14x14 mm)",
+    "kind": "Truncated MPN",
+    "src": "TI SPRS698J POA (9-Nov-2025)",
+    "trap": "Drops 'TMS' prefix on unpadded LQFP-100 PZ (shared across 90/tray PZT & 1000/reel PZTR, MSL 3); exposed-PowerPAD HTQFP-100 sibling TMS320F28062PZPS prints F28062PZPS.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320f28062pzt/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320f28062.pdf"
+  },
+  {
+    "mark": "F28054FPNQ TMS320",
+    "mpn": "TMS320F28054FPNQ",
+    "mfr": "Texas Instruments",
+    "pkg": "LQFP-80 (PN, 12x12 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SPRS797F POA (31-Oct-2025)",
+    "trap": "AEC-Q100 Grade 1 (-40..125 C) 60 MHz InstaSPIN-FOC MCU w/ 4x PGAs (MSL 3); catalog -40..105 C prints F28054FPNT and InstaSPIN-MOTION prints F28054MPNQ.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tms320f28054fpnq/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tms320f28054f.pdf"
+  },
+  {
+    "mark": "S52892",
+    "mpn": "TPS552892RYQR",
+    "mfr": "Texas Instruments",
+    "pkg": "VQFN-HR-21 (RYQ, 3x5 mm)",
+    "kind": "Truncated MPN",
+    "src": "TI SLVSH28A POA (9-Nov-2025)",
+    "trap": "Drops 'TP' and first '5': analog-FB 36 V 8 A 4-switch buck-boost in 21-pin 3x5 mm HotRod QFN (MSL 2); I2C-controlled TPS55289RYQR prints S55289 and swaps Pins 14/15/2 to SCL/SDA/ADDR!",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tps552892ryqr/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps552892.pdf"
+  },
+  {
+    "mark": "OPA 2675",
+    "mpn": "OPA2675RGVR",
+    "mfr": "Texas Instruments",
+    "pkg": "VQFN-16 (RGV, 4x4 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SBOSAA5C POA (9-Nov-2025)",
+    "trap": "Dual +/-1000 mA 730 MHz current-feedback line driver (MSL 2); VQFN-16 Exposed Thermal Pad 17 is internally tied to -VS (Pin 7), NOT 0 V GND!",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/opa2675rgvr/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/opa2675.pdf"
+  },
+  {
+    "mark": "UC23525C",
+    "mpn": "UCC23525CDWYR",
+    "mfr": "Texas Instruments",
+    "pkg": "Stretched SOIC-6 (DWY)",
+    "kind": "Truncated MPN",
+    "src": "TI SLUSF58B POA (7-Nov-2025)",
+    "trap": "Drops second 'C' in UCC: 5 A / 5 A 5 kVRMS opto-compatible gate driver (12 V UVLO, MSL 2); note max reverse input VR is 6 V vs 13 V on 1.5A/2A UCC23511DWYR (mark UCC23511).",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/ucc23525cdwyr/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/ucc23525.pdf"
+  },
+  {
+    "mark": "UCC256402",
+    "mpn": "UCC256402DDBR / UCC256402DDBT",
+    "mfr": "Texas Instruments",
+    "pkg": "SOIC-14 High-Clearance (DDB)",
+    "kind": "Shared Package Mark",
+    "src": "TI SLUSD90F POA (3-Jun-2026)",
+    "trap": "Shared across 2500/reel DDBR & 250/reel DDBT (Pins 2 & 13 removed, MSL 2); BLK-OVP variant prints UCC256402A and X-cap discharge sibling prints UCC256404.",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/ucc256402ddbr/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/ucc256402.pdf"
+  },
+  {
+    "mark": "TPS6 5131",
+    "mpn": "TPS65131RGER",
+    "mfr": "Texas Instruments",
+    "pkg": "VQFN-24 (RGE, 4x4 mm)",
+    "kind": "Two-line SMD",
+    "src": "TI SLVS493E POA (25-Apr-2026)",
+    "trap": "Splits MPN across two lines (TPS6 / 5131, MSL 2) for the 1.95 A switch-limit +/-15 V split-rail converter; never confuse with 0.8 A TPS65130RGER (mark TPS6 / 5130)!",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/tps65131rger/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps65131.pdf"
+  },
+  {
+    "mark": "RCC",
+    "mpn": "LM4050CEM3X-2.5/NOPB / LM4050CEM3-2.5/NOPB",
+    "mfr": "Texas Instruments",
+    "pkg": "SOT-23-3 (DBZ)",
+    "kind": "Cryptic SMD",
+    "src": "TI SNOS455H POA (14-Oct-2025)",
+    "trap": "Cryptic SOT-23-3 code: RC = 2.500 V catalog LM4050-N, trailing C = +/-0.5% grade (A=RCA, B=RCB, Q1 2.5V=RTC, Q1 5.0V LM4050QCEM3X5.0/NOPB=RVC).",
+    "pageUrl": "https://www.partvane.com/parts/texas-instruments/lm4050cem3x-2-5-nopb/",
+    "datasheetUrl": "https://www.ti.com/lit/ds/symlink/lm4050-n.pdf"
+  },
+  {
+    "mark": "P",
+    "mpn": "ESDA25P35-1U1M",
+    "mfr": "STMicroelectronics",
+    "pkg": "QFN-2L (1.6x1.0 mm)",
+    "kind": "Cryptic SMD",
+    "src": "ST DS14419 Rev 4 Table 13 (Mar 2025)",
+    "trap": "Single-letter QFN-2L 1610 mark 'P' (rotatable by 90 deg) for 22 V VRM / 35 A unidirectional surge TVS; 18 V ESDA20P50 prints 'R', 15 V ESDA17P50 prints 'L', and 6.3 V/13.2 V share 'J'!",
+    "pageUrl": "https://www.partvane.com/parts/stmicroelectronics/esda25p35-1u1m/",
+    "datasheetUrl": "https://www.st.com/resource/en/datasheet/esda25p35-1u1m.pdf"
   }
 ];
 function norm(s) {

@@ -864,7 +864,186 @@ VERIFIED_CROSS_REFERENCES: list[dict[str, Any]] = [{'src': 'AMC1200BDWVR',
           'VRMS working, 5 kVPK surge) whereas UCC12051-Q1 is 5 kVRMS Reinforced isolation (1200 '
           'VRMS working, 10 kVPK surge). UCC12051-Q1 upgrades UCC12041-Q1, never downgrade '
           'Reinforced safety barriers to UCC12041-Q1.',
+  'doc': ''},
+ {'src': 'OPA2604AU/2K5',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/opa2604au-2k5/',
+  'alt': 'OPA2134UA/2K5',
+  'altMfr': 'Texas Instruments',
+  'altUrl': 'https://www.partvane.com/parts/texas-instruments/opa2134pa/',
+  'verdict': 'Conditional Cross',
+  'pkg': 'SOIC-8 (D)',
+  'note': 'Identical 8-pin dual SOIC pinout and true FET input with lower THD+N (0.00008% vs '
+          '0.0003%), ONLY when power rails are <= +/-18 V (36 V). Legacy +/-20 V to +/-24 V (48 V) '
+          "OPA2604 audio console rails exceed OPA2134's absolute maximum rating and will destroy "
+          'it immediately!',
+  'doc': ''},
+ {'src': 'OPA2277UA/2K5',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/opa2277ua-2k5/',
+  'alt': 'OPA2277AIDRMT',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'SOIC-8 (D) vs VSON-8 (DRM)',
+  'note': 'Per TI SBOS079C Table 5-2, besides the smaller 4x4 mm VSON-8 body, OPA2277AIDRMT '
+          'REVERSES Pin 7 and Pin 8: SOIC-8 has Pin 7 = Out B & Pin 8 = V+, whereas VSON-8 DRM has '
+          'Pin 7 = V+ & Pin 8 = Out B!',
+  'doc': ''},
+ {'src': 'DAC8560IADGKR',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/dac8560iadgkr/',
+  'alt': 'DAC8560ICDGKR',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'Pin-Compatible',
+  'pkg': 'VSSOP-8 (DGK)',
+  'note': 'DAC8560ICDGKR upgrades the internal 2.5 V reference from room-trimmed 5 ppm/C typ / 25 '
+          'ppm/C max (IA) to two-temp-trimmed 2 ppm/C typ / 5 ppm/C max (IC). Never substitute IA '
+          'into an IC/ID socket when 5 ppm/C max drift is required — note both print identical top '
+          'mark D860!',
+  'doc': ''},
+ {'src': 'TMS320F28335PGFA',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tms320f28335pgfa/',
+  'alt': 'TMS320F28232PGFA',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'LQFP-176 (PGF)',
+  'note': 'Shares the 176-pin PGF footprint (SPRS439Q), but TMS320F28232PGFA omits the IEEE-754 '
+          'hardware FPU, drops max clock from 150 MHz to 100 MHz, cuts Flash from 256Kx16 to '
+          '64Kx16, and drops McBSP-B, SCIC & eCAP5/6.',
+  'doc': ''},
+ {'src': 'TMS320F2810PBKA',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tms320f2810pbka/',
+  'alt': 'TMS320F2811PBKA',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'Pin-Compatible',
+  'pkg': 'LQFP-128 (PBK)',
+  'note': 'Per TI SPRS174V Table 6-1, TMS320F2811PBKA is the direct 128-pin PBK drop-in upgrade '
+          'doubling Flash from 64K x 16 (128 KB) to 128K x 16 (256 KB) with identical 18K x 16 '
+          'SARAM, EVA/EVB and 12.5 MSPS ADC.',
+  'doc': ''},
+ {'src': 'MSP430F2418TPMR',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/msp430f2418tpmr/',
+  'alt': 'MSP430F2419TPMR',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'LQFP-64 (PM)',
+  'note': 'Per TI SLAS541M Table 6-1, MSP430F2419TPMR raises Flash from 116 KB to 120 KB in the '
+          'same 64-pin PM footprint, but HALVES SRAM from 8 KB down to 4 KB! Use MSP430F2618TPMR '
+          '(116 KB Flash + 8 KB RAM + DMA + dual DAC12) for a true superset.',
+  'doc': ''},
+ {'src': 'UCC14340QDWNR',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/ucc14340qdwnr/',
+  'alt': 'UCC14240QDWNRQ1',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'SO-MOD-36 (DWN)',
+  'note': 'Identical 36-pin wide DWN isolated bias module footprint, but UCC14340-Q1 requires a '
+          '13.5-16.5 V (15 V nom) primary input whereas UCC14240-Q1 requires 21-27 V (24 V nom) '
+          'and stays locked out in UVLO on a 15 V rail. For 15 V Reinforced 5 kVRMS upgrade, use '
+          'UCC14341QDWNRQ1.',
+  'doc': ''},
+ {'src': 'TMS320C6746EZCED4',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tms320c6746ezced4/',
+  'alt': 'TMS320C6747DZKBD4',
+  'altMfr': 'Texas Instruments',
+  'altUrl': 'https://www.partvane.com/parts/texas-instruments/tms320c6747dzkbd4/',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'NFBGA-361 (ZCE) vs BGA-256 (ZKB)',
+  'note': 'Both run a 456 MHz C674x VLIW DSP core with 32 KB L1P/L1D + 256 KB L2, but C6746EZCED4 '
+          'uses a 13x13 mm 0.65 mm-pitch 361-ball BGA with DDR2/mDDR, uPP, VPIF & dual PRUs, '
+          'whereas C6747DZKBD4 uses a 17x17 mm 1.0 mm-pitch 256-ball BGA with 32-bit EMIFB SDRAM.',
+  'doc': 'https://www.partvane.com/blog/tms320f28377d-vs-tms320f28335-and-c6746-dsp-selection-guide/'},
+ {'src': 'TMS320F28062PZT',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tms320f28062pzt/',
+  'alt': 'TMS320F28062PZPS',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'LQFP-100 (PZ) vs HTQFP-100 (PZP)',
+  'note': 'Identical 90 MHz C28x+FPU 128 KB silicon and 100-pin 14x14 mm perimeter pinout per TI '
+          'SPRS698J, but PZT (-40..105 C, mark 320F28062PZT) is a flat-bottom unpadded LQFP '
+          'whereas PZPS (-40..125 C, mark F28062PZPS) is a PowerPAD HTQFP with an exposed metal '
+          'thermal pad that shorts unmasked vias/traces routed beneath an LQFP footprint!',
+  'doc': 'https://www.partvane.com/blog/tms320f28377d-vs-tms320f28335-and-c6746-dsp-selection-guide/'},
+ {'src': 'TMS320F28054FPNQ',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tms320f28054fpnq/',
+  'alt': 'TMS320F28035PNQ',
+  'altMfr': 'Texas Instruments',
+  'altUrl': 'https://www.partvane.com/parts/texas-instruments/tms320f28035pnq/',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'LQFP-80 (PN, 12x12 mm)',
+  'note': 'Both are 60 MHz AEC-Q100 Grade 1 (-40..125 C) 128 KB Flash C2000 MCUs in 80-pin PN '
+          'LQFP, but F28054FPNQ (SPRS797F) integrates 4 programmable-gain shunt amplifiers '
+          '(3x/6x/11x), 7 windowed comparators and InstaSPIN-FOC ROM (no CLA), whereas F28035PNQ '
+          '(SPRS584) has a different analog pin map, 0 PGAs and a 60 MHz CLA.',
+  'doc': 'https://www.partvane.com/blog/tms320f28377d-vs-tms320f28335-and-c6746-dsp-selection-guide/'},
+ {'src': 'TPS552892RYQR',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tps552892ryqr/',
+  'alt': 'TPS55289RYQR',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'VQFN-HR-21 (RYQ, 3x5 mm)',
+  'note': 'Identical 21-pin 3.0 x 5.0 mm Flip-Chip HotRod QFN outline and 36 V / 8 A 4-MOSFET '
+          'buck-boost power stage, but TPS552892RYQR (SLVSH28A, mark S52892) uses standalone '
+          'analog feedback (Pin 14 = FB, Pin 15 = COMP, Pin 2 = MODE), whereas TPS55289RYQR '
+          '(SLVSH05, mark S55289) repurposes those pins to I2C SCL, SDA and address select!',
+  'doc': ''},
+ {'src': 'OPA2227UA/2K5',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': '',
+  'alt': 'OPA2228UA/2K5',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'NOT Drop-In',
+  'pkg': 'SOIC-8 (D, 3.91 mm)',
+  'note': 'Identical SOIC-8 dual pinout, +/-2.5..+/-18 V supply range, +/-200 uV max VOS and 3 '
+          'nV/rtHz low-noise input core per TI SBOS110C, but OPA2227UA/2K5 (8 MHz, 2.3 V/us) is '
+          'unity-gain stable (G >= 1) whereas decompensated OPA2228UA/2K5 (33 MHz, 10 V/us) is '
+          'stable ONLY for closed-loop gains G >= 5 and oscillates in voltage followers!',
+  'doc': 'https://www.partvane.com/blog/tms320f28377d-vs-tms320f28335-and-c6746-dsp-selection-guide/'},
+ {'src': 'UCC23525CDWYR',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/ucc23525cdwyr/',
+  'alt': 'UCC23511DWYR',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'Conditional Cross',
+  'pkg': 'Stretched SOIC-6 (DWY)',
+  'note': 'Identical 6-pin stretched SOIC (>8.5 mm creepage) opto-compatible LED-emulator pinout '
+          'and 12 V UVLO, but UCC23525CDWYR (SLUSF58B) drives 5 A / 5 A with ONLY 6 V max reverse '
+          'input voltage VR(MAX), whereas 1.5A/2A UCC23511DWYR (SLUSD89) tolerates 13 V reverse '
+          'input polarity for anti-parallel half-bridge PWM interlocks.',
+  'doc': 'https://www.partvane.com/blog/tms320f28377d-vs-tms320f28335-and-c6746-dsp-selection-guide/'},
+ {'src': 'TPS65131RGER',
+  'srcMfr': 'Texas Instruments',
+  'srcUrl': 'https://www.partvane.com/parts/texas-instruments/tps65131rger/',
+  'alt': 'TPS65130RGER',
+  'altMfr': 'Texas Instruments',
+  'altUrl': '',
+  'verdict': 'Conditional Cross',
+  'pkg': 'VQFN-24 (RGE, 4x4 mm)',
+  'note': 'Identical 24-pin 4x4 mm RGE pinout and adjustable +15 V boost / -15 V inverting '
+          'split-rail architecture per TI SLVS493E, but TPS65131RGER (mark TPS6 / 5131) integrates '
+          '1.95 A typ (1.80 A min) switch current limits whereas TPS65130RGER (mark TPS6 / 5130) '
+          'limits switch current to 0.80 A typ (0.70 A min). TPS65131 upgrades TPS65130 (check '
+          'inductor Isat), never the reverse at high load.',
   'doc': ''}]
+
 
 def _norm_pn(s: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", str(s or "").upper())

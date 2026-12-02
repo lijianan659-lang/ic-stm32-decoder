@@ -1,7 +1,7 @@
 {
   "name": "ic-stm32-decoder",
-  "version": "1.9.0",
-  "description": "Zero-dependency IC top marking (274 codes), cross-reference trap checker (72 pairs), SMD package dimensions (16 outlines), YYWW/Julian/onsemi/NSC date code & STM32 decoder.",
+  "version": "1.10.0",
+  "description": "Zero-dependency IC top marking (296 codes), cross-reference trap checker (86 pairs), SMD package dimensions (16 outlines), YYWW/Julian/onsemi/NSC date code & STM32 decoder.",
   "type": "module",
   "main": "./src/index.js",
   "exports": {
