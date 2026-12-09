@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOT-23 Level-Shifter &amp; SOIC-8 Digital Isolator BOM Substitution Traps (BSS138 vs 2N7002, ISO7721 vs ISO7720/ISO7721F)</title>
+  <meta name="description" content="Datasheet-verified BOM substitution checks: BSS138 vs 2N7002 VGS(th) ceiling on 3.3 V I2C level shifters, and ISO7721 vs ISO7720 / ISO7721F channel direction and default fail-safe states.">
+  <link rel="canonical" href="https://lijianan659-lang.github.io/ic-stm32-decoder/notes/bss138-2n7002-and-iso7721-pinout-traps.html">
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --bd:#30363d; --fg:#e6edf3; --mu:#8b949e; --acc:#58a6ff; }
+    body { margin:0; font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+    main { max-width:820px; margin:0 auto; padding:36px 20px 64px; }
+    h1 { font-size:1.55rem; line-height:1.3; margin:0 0 12px; }
+    h2 { font-size:1.18rem; margin:28px 0 10px; border-bottom:1px solid var(--bd); padding-bottom:6px; }
+    p, li { color:var(--fg); }
+    .meta { color:var(--mu); font-size:0.9rem; margin-bottom:22px; }
+    table { width:100%; border-collapse:collapse; margin:14px 0 18px; background:var(--card); font-size:0.92rem; }
+    th, td { border:1px solid var(--bd); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { color:var(--acc); background:#1c2128; }
+    code { background:#21262d; padding:2px 5px; border-radius:4px; font-size:0.9em; }
+    a { color:var(--acc); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .note { background:var(--card); border:1px solid var(--bd); border-radius:6px; padding:12px 14px; margin:16px 0; color:var(--mu); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="meta"><a href="../">&larr; IC Date Code, Top Marking &amp; STM32 Decoder</a> &middot; Engineering Substitution Note (2026-12-10)</p>
+  <h1>Two Footprint-Identical BOM Traps: BSS138 vs 2N7002 (SOT-23) and ISO7721 vs ISO7720 / ISO7721F (SOIC-8)</h1>
+  <p>Matching package outlines and pin numbers during a shortage or prototype build is necessary but not sufficient. Below are two common 3-pin and 8-pin substitutions where the footprint matches while electrical behavior diverges.</p>
+
+  <h2>1. 3.3 V Open-Drain I2C Level Shifter: BSS138 vs 2N7002 (SOT-23)</h2>
+  <p>Both MOSFETs share the standard SOT-23 pinout (<code>1 = Gate</code>, <code>2 = Source</code>, <code>3 = Drain</code>). In a bidirectional pass-FET level shifter where Gate ties to the low-voltage rail <code>VDD1</code> and the low-side master pulls Source to <code>VOL</code> (0.2 V to 0.4 V), available gate drive is only <code>VGS = VDD1 - VOL</code> (~2.9 V on a 3.3 V bus, ~1.5 V on a 1.8 V bus).</p>
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>BSS138 (onsemi Rev. 7)</th><th>2N7002 (onsemi NDS7002A/D Rev. 11)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Drain-Source Voltage <code>VDSS</code></td><td>50 V</td><td>60 V</td></tr>
+      <tr><td>Continuous Drain Current <code>ID</code> (25 &deg;C)</td><td>220 mA</td><td>115 mA</td></tr>
+      <tr><td>Threshold <code>VGS(th)</code> min / max</td><td><strong>0.8 V / 1.5 V</strong> (at 1 mA)</td><td><strong>1.0 V / 2.5 V</strong> (at 250 &mu;A)</td></tr>
+      <tr><td><code>RDS(on)</code> at <code>VGS = 2.75 V</code></td><td>5.6 &Omega; typ / <strong>10 &Omega; max</strong></td><td>Not characterized</td></tr>
+      <tr><td><code>RDS(on)</code> at <code>VGS = 4.5 V / 5.0 V</code></td><td>6.0 &Omega; max (at 4.5 V)</td><td>7.5 &Omega; max (at 5.0 V)</td></tr>
+      <tr><td>Typical SOT-23 Top Marking</td><td><code>SS</code> / <code>J1</code> (vendor-dependent)</td><td><code>702</code> / <code>72</code> / <code>K72</code></td></tr>
+    </tbody>
+  </table>
+  <p><strong>Rule of thumb:</strong> Keep <code>BSS138</code> on 3.3 V &harr; 5 V I2C/SMBus shifters (and use a dedicated translator below 2.5 V). Reserve <code>2N7002</code> for 5 V-driven low-side switching where its 60 V drain rating and 1.0 V minimum threshold add noise margin. Full datasheet breakdown: <a href="https://www.partvane.com/blog/bss138-vs-2n7002-level-shifter/">BSS138 vs 2N7002: 3.3 V Level Shifter MOSFET Choice</a>.</p>
+
+  <h2>2. Dual-Channel Digital Isolator: ISO7721 vs ISO7720 &amp; F-Suffix Fail-Safe (SOIC-8)</h2>
+  <p>Within Texas Instruments&rsquo; 100 Mbps dual-channel isolator datasheet (<code>SLLSEP3G</code>), <code>ISO7720</code> and <code>ISO7721</code> share the same 8-pin SOIC (<code>D</code>) and extra-wide SOIC (<code>DWV</code>) packages, but they are <strong>not pin-compatible</strong>:</p>
+  <table>
+    <thead>
+      <tr><th>Device Variant</th><th>Channel Direction</th><th>Pin 2 / Pin 3 (Side 1)</th><th>Pin 7 / Pin 6 (Side 2)</th><th>Default Output (Input Unpowered/Open)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>ISO7720DR</code></td><td>2 forward, 0 reverse (2/0)</td><td><code>INA</code>, <code>INB</code></td><td><code>OUTA</code>, <code>OUTB</code></td><td><strong>HIGH</strong> (no <code>F</code> suffix)</td></tr>
+      <tr><td><code>ISO7720FDR</code></td><td>2 forward, 0 reverse (2/0)</td><td><code>INA</code>, <code>INB</code></td><td><code>OUTA</code>, <code>OUTB</code></td><td><strong>LOW</strong> (<code>F</code> suffix)</td></tr>
+      <tr><td><code>ISO7721DR</code></td><td>1 forward, 1 reverse (1/1)</td><td><code>OUTA</code>, <code>INB</code></td><td><code>INA</code>, <code>OUTB</code></td><td><strong>HIGH</strong> (no <code>F</code> suffix — suits idle-high UART)</td></tr>
+      <tr><td><code>ISO7721FDR</code></td><td>1 forward, 1 reverse (1/1)</td><td><code>OUTA</code>, <code>INB</code></td><td><code>INA</code>, <code>OUTB</code></td><td><strong>LOW</strong> (<code>F</code> suffix — suits gate-drive inhibit)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Two BOM checks before release:</strong> (1) Never swap <code>ISO7720</code> and <code>ISO7721</code> on an existing PCB — Channel A drives in opposite directions on pins 2 and 7; (2) check whether downstream logic expects idle-high (UART RX/TX: non-<code>F</code>) or safe-off low (gate driver / relay enable: <code>F</code> suffix) when the primary side loses power. Also note <code>D</code> (narrow SOIC-8, 3000 VRMS, 4 mm creepage) and <code>DWV</code> (extra-wide SOIC-8, 5000 VRMS, 8.5 mm creepage) do not share PCB land patterns. Full pinout and marking checklist: <a href="https://www.partvane.com/blog/iso7721-vs-iso7720-and-iso7721f-pinout-failsafe/">ISO7721 vs ISO7720 &amp; ISO7721F: Pinout and Fail-Safe</a>.</p>
+
+  <div class="note">
+    Source references: onsemi <code>BSS138/D Rev. 7</code> (2024-04), onsemi <code>NDS7002A/D Rev. 11</code> (2025-03), Texas Instruments <code>SLLSEP3G</code> (Revised May 2024, Package Option Addendum Feb 2026). Always verify against the exact manufacturer datasheet on your approved vendor list. MIT-licensed open reference maintained alongside the PartVane independent component engineering utilities.
+  </div>
+</main>
+</body>
+</html>
